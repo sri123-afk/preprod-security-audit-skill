@@ -20,6 +20,9 @@ architecture.md
 run-*/
 audit-out-*/
 
+# Keep the committed sample report
+!examples/**
+
 # Node dependencies
 node_modules/
 

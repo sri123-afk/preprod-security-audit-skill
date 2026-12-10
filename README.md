@@ -23,6 +23,22 @@ Seven phases, each with its own instructions loaded only when needed:
 
 Verdicts are distinct. `confirmed` has a complete source trace and a bounded result. `needs_validation` names the exact unresolved fact and carries no severity. `rejected` records a disproved lead so later runs do not repeat it.
 
+## Sample output
+
+[`examples/sample-report/`](examples/sample-report/) shows what a run produces for a small fictional app. `REPORT.md`, `FINDINGS-DETAIL.md`, and `NEEDS-VALIDATION.md` were rendered by `scripts/render-report.cjs` from the `findings.json` and `coverage-ledger.json` beside them. An excerpt from `REPORT.md`:
+
+```
+## Release recommendation: Fix before release
+
+| P0 | P1 | P2 | P3 | Hardening | Needs validation | Rejected |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| 0 | 1 | 0 | 0 | 1 | 1 | 1 |
+
+| ID | Severity | Title | Location | Class | CWE | OWASP 2025 |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| SEC-001 | P1 | Orders endpoint lacks tenant predicate | `src/orders/get.ts:L20-L41` | CORE-07 | CWE-639 | A01:2025 |
+```
+
 ## What is different
 
 - **Fix, not just find.** Phase 6 produces root-cause fixes with regression tests for every confirmed finding.
@@ -84,7 +100,7 @@ Zip the `pre-production-security-audit` folder (the folder itself at the top of 
 
 ### Skills CLI
 
-If you publish this repository with the `skills/<name>/` layout, the Skills CLI can install it:
+This repository uses the `skills/<name>/` layout, so the Skills CLI can install it directly:
 
 ```
 npx skills add https://github.com/sri123-afk/preprod-security-audit-skill --skill pre-production-security-audit
